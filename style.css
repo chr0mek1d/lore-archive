@@ -1074,3 +1074,8 @@ body:has(.caZoom[open]){overflow:hidden}
 @media(max-width:760px){.cx .cn{display:block}.cnIntro{position:static}.cnFrame{margin-inline:-2.5vw;scroll-margin-top:90px}.cnIntro{margin-bottom:19px}.cnTopics strong{display:none}.cnTopics{gap:6px}.cnTopics button{font-size:13px;padding:5px 10px}.cnNote{font-size:13px}.cnBar{padding:9px 13px 6px}.cnBar span:last-child,.cnChrome{font-size:11px}.cnChrome{padding:0 14px 10px}.cnTools{padding:10px 11px 0}.cnTabs button{font-size:13px;min-height:44px}.cnHead strong,.cnTags button{font-size:13px}.cnTools input::placeholder{font-size:13px}.cnPost{padding:14px 14px 3px}.cnRow button{min-height:44px}.cnFrame{font-size:14px}.cnBar b{font-size:12px}}
 @media(max-width:360px){.cnTabs button{font-size:12px}.cnBar{gap:5px}.cnHead{gap:6px}.cnHead strong{font-size:12px}.cnRow button{font-size:13px;gap:4px}.cnFrame{margin-inline:-3.5vw}}
 @media(max-height:680px){.cnIntro{position:static}}
+
+.cx .keyHint{color:#6e3840;font:600 15px/1.5 Body,sans-serif;margin:18px 0 0;text-wrap:pretty}
+.cx .keyHint+.tabs17{margin-top:14px}
+.ledger .brass:active{cursor:grabbing}
+@media(max-width:760px){.cx .keyHint{font-size:14px;margin-top:8px;min-height:3em}.ledger>div+div{max-width:31%}}
