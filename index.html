@@ -1,10 +1,57 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crypt Academy · CHROMEK1D</title><meta name="theme-color" content="#070e19">
-<meta name="description" content="Crypt Academy · Mountain Resort. Зимняя глава, путеводитель по курорту, Киллиан Морхен и лорбуки.">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030408">
+<title>CHROMEK1D • Лор-архив</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%239bdfff' d='M32 0Q35 30 64 32Q35 34 32 64Q29 34 0 32Q29 30 32 0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css"></head><body>
-<header></header><main></main><footer></footer>
-<dialog id="pack"></dialog><script src="data.js"></script><script src="copy.js"></script><script src="app.js"></script><script src="ui.js"></script></body></html>
-
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="pack">
+<div id="space"><canvas id="sky" aria-hidden="true"></canvas></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="drifters" aria-hidden="true"><div class="drifter"></div><div class="drifter"></div><div class="drifter"></div><div class="drifter"></div><div class="drifter"></div><div class="drifter"></div></div>
+<div id="flash"></div><div id="sparks"></div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+ <linearGradient id="chrome-star" x2="0.36" y2="1"><stop stop-color="#83abeb"/><stop offset=".25" stop-color="#fff"/><stop offset=".38" stop-color="#7c9dcf"/><stop offset=".44" stop-color="#263656"/><stop offset=".53" stop-color="#d5faff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#759ecb"/></linearGradient>
+ <symbol id="house" viewBox="0 0 24 24"><path d="M2 11 12 3 22 11 M5 10V21H19V10 M10 21V15H14V21"/></symbol><symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13.4 9.2 14.8 10.6 24 12C14.8 13.4 13.4 14.8 12 24C10.6 14.8 9.2 13.4 0 12C9.2 10.6 10.6 9.2 12 0Z"/></symbol>
+ <symbol id="logo" viewBox="0 0 78 66"><g fill="url(#chrome-star)" stroke="#d6eeff" stroke-width=".58"><path d="M40 1Q39 25 49 29L68 32Q46 34 43 40L38 64Q36 38 31 36L9 33Q31 31 34 25Z"/><path d="M19 11L38 28L58 17L45 33L60 51L39 39L22 51L33 33Z"/><path d="M72 12C78 18 58 34 39 44C18 55 6 55 5 51S11 41 18 37C-24 73 79 21 69 14C67 12 60 15 53 18Q66 9 72 12Z"/><path d="M40 0L42 30L67 32L42 35L38 64L36 36L9 33L36 30Z"/></g></symbol>
+ <symbol id="nodes" viewBox="0 0 24 24"><circle cx="5" cy="16" r="3"/><circle cx="18" cy="17" r="3"/><circle cx="13" cy="5" r="3"/><path d="M7 14L11 7M14 8L17 14M8 16L15 17"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path d="M3 5L10 12L3 19M12 5L19 12L12 19"/></symbol>
+ <symbol id="mark" viewBox="0 0 24 24"><path d="M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16L5 21Z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></symbol>
+ <symbol id="flip" viewBox="0 0 24 24"><path d="M19 6A9 9 0 1 0 21 13M19 1V7H13"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.7"/><path d="M16 16L22 22"/></symbol>
+ <symbol id="scissors" viewBox="0 0 28 24"><circle cx="5" cy="5" r="3.3"/><circle cx="5" cy="19" r="3.3"/><path d="M8 7L25 20M8 17L25 4"/></symbol>
+ </defs>
+</svg>
+<header id="head">
+ <a href="#about" class="signature" aria-label="CHROMEK1D — Об авторе"><svg><use href="#logo"/></svg><span><img id="wordmark" alt="CHROMEK1D"><small>LORE ARCHIVE</small></span></a>
+ <nav id="nav" hidden><a href="#about">Обо мне</a><a href="#worlds">Вселенные</a><a href="#characters">Персонажи</a><a href="#network">Связи</a><a href="#collection">Коллекция</a><a href="#arcade">Аркада</a></nav>
+ <div class="utilities">
+  <a href="#radio" id="fm" class="utility" hidden><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.1"/><path d="M5 12q0-7 7-7m0 14q7 0 7-7"/></svg></a><button id="lang" class="utility">EN</button><button id="saves" class="utility" title="Закладки" aria-label="Мои закладки" hidden><svg class="icon"><use href="#mark"/></svg></button>
+  <button id="sound" class="utility" title="Включить звук" aria-label="Включить звук" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></button>
+  <a id="skipBtn" href="#about">Пропустить <svg class="icon"><use href="#skip"/></svg></a>
+ </div>
+</header>
+<div id="item">
+ <div id="rarity" hidden><svg class="st"><use href="#star"/></svg><span>Суперредкая</span><svg class="st"><use href="#star"/></svg></div>
+ <button id="object" aria-label="Надорвать пакет" disabled>
+  <span id="tearline"><svg class="icon"><use href="#scissors"/></svg><i></i><svg class="icon"><use href="#skip"/></svg></span>
+ </button>
+</div>
+<main id="intro">
+ <div class="go">
+  <button id="unpack" class="cta" disabled><svg class="st"><use href="#star"/></svg><span>Открыть бустер</span><svg class="st"><use href="#star"/></svg></button>
+  <a href="#about" id="enter" class="cta" hidden>Войти в архив <svg class="icon"><use href="#next"/></svg></a>
+  <p id="cue">Или потяни за верхний край</p>
+ </div>
+ <a class="resume" id="resume" hidden></a><div class="edition"><i></i><span>Series 01</span> <b>/</b> First edition</div>
+ <div class="steps"><span id="num">01</span> <i></i><i></i><i></i> 03</div>
+</main>
+<main id="pages" hidden></main>
+<div id="notice" role="status" aria-live="polite"></div>
+<noscript>Для открытия архива включи JavaScript в браузере.</noscript>
+<script src="art.js"></script><script src="models.js"></script><script src="engine.js"></script>
+</body></html>
