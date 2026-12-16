@@ -821,3 +821,64 @@ body[data-view=home] #cardAnchor #item{position:relative;inset:auto;transform:no
 @media(max-width:760px){.faces{row-gap:32px}.cx .filebox .cxNo{max-width:69%}.cx .paper .tabs17{position:relative}.cx .filebox .brass{max-height:127px;width:86px}.cxNav{gap:9px}.cxNav a{font-size:clamp(10px,2.88vw,13px)}.cx .filebox>div+div{right:1px;top:-7px}.cx .brass span img{max-height:135px;object-fit:contain}}
 @media(max-width:520px){.noWebgl .hot img{max-width:100%;max-height:100%}.deskTools{gap:5px}.deskTools .roomFM a{max-width:52px}.deskTools .roomFM,.deskTools .angle{gap:4px}.deskTools .showroom{padding:6px 9px}.cx .brass span{font-size:0}.cx .cxActs a{flex-grow:1}.cx .cxActs{gap:7px}.cxWords .cxActs a{padding:10px 8px;font-size:12px}}
 #diorama.still{grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}#diorama.still .hot{min-width:0;min-height:0;overflow:hidden}#diorama.still .hot img{position:absolute;inset:0;width:100%;height:100%}#diorama.still .monitor{aspect-ratio:1.45}@media(max-width:600px){#diorama.still{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Scoped to Killian’s games. */
+.cx .kg{color:#f9efdb;background:radial-gradient(ellipse at 82% 17%,#41405b5c,transparent 58%),linear-gradient(130deg,#160f1f,#191523 72%,#231120);border-block:1px solid #d5b68b55;scroll-margin-top:68px}
+.kgHeading,.kgPins,.kgTabs button,.kgHUD,.kgControls,.kgMedal{display:flex;align-items:center}
+.kgHeading{justify-content:space-between;gap:14px;margin-bottom:32px}
+.cx .kgHeading h2{margin-bottom:0}
+.kgPins{gap:10px;align-self:flex-end}
+.kgPins>span{display:grid;place-items:center;position:relative;width:clamp(44px,4vw,82px);aspect-ratio:1;border-radius:50%;border:3px double #c2b9c15c;color:#af9eaa99;background:radial-gradient(#47364b6e,#171221);transform:rotate(-8deg)}
+.kgPins .kgEarned{background:radial-gradient(ellipse at 50% 20%,#b23854,#5f102e 76%);color:#ffe8b5;border-color:#ffc873;box-shadow:0 0 16px #ffcf7838}
+.kgEarned:before{position:absolute;content:'✦';right:0;top:-6px;color:#ffe9bb}
+.kgPins svg{width:63%}
+.kgGrid{display:grid;grid-template-columns:29% minmax(0,1fr);gap:4%}
+.kgMenu,.kgTabs{display:flex;flex-direction:column;gap:11px}
+.kgTabs button{width:100%;text-align:left;gap:16px;border:1px solid #e6d9cd38;border-radius:6px;padding:17px 6%;font:700 clamp(16px,1.3vw,25px)/1.28 Body;background:#0a081348;color:#efdfd6}
+.kgTabs button:hover,.kgControls button:hover{border-color:var(--gold)}
+.kgTabs svg{width:clamp(33px,3vw,56px);color:var(--gold)}
+.cx .kgTabs small{display:block;color:#beaab4;font-size:12px;letter-spacing:0;margin-top:5px;text-transform:none;font-weight:400}
+.kgTabs [aria-pressed=true]{background:linear-gradient(115deg,#7a253d,#451127);border-color:#e9ba88;box-shadow:inset 4px 0 #f4c888;color:white}
+.cx .kgTabs [aria-pressed=true] small{color:#ffe3bf}
+.kgNotes{margin-top:20px;border-top:1px solid #dfb98540;padding-top:24px}
+.kgNotes b{font:12px Mono;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.kgNotes q{display:block;quotes:none;margin-top:10px;font:italic clamp(18px,1.5vw,26px)/1.44 var(--serif);color:#e5d4ce}
+.kgShell{min-width:0}
+.kgWindow{position:relative;isolation:isolate;border-radius:9px;overflow:hidden;border:1px solid #ffdfb6a1;box-shadow:0 12px 30px #04030b70;aspect-ratio:900/520}
+.kgWindow canvas{width:100%;height:100%;display:block}
+.kgWindow[data-live=true] canvas{touch-action:none;cursor:crosshair}
+.kgWindow canvas:focus-visible{outline-offset:-3px;outline-color:#ffdfad}
+.kgHUD{pointer-events:none;position:absolute;top:4%;inset-inline:3%;justify-content:space-between;z-index:2;gap:8px;color:#fff4d8}
+.kgHUD>*{font:600 clamp(12px,1.1vw,17px)/1.4 Mono;border-radius:3px;background:#110d1fcb;box-shadow:0 2px 6px #10071b32;padding:6px 12px;border:1px solid #ffeecd50}
+.kgFlash{position:absolute;pointer-events:none;left:50%;top:19%;transform:translateX(-50%);background:#19362bde;padding:5px 12px;font-weight:720;color:white;border-radius:4px;z-index:2}
+.kgFlash:empty{display:none}.kgFlash.kgBad{background:#841830}
+.kgDialog{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:8% 12% 3%;background:linear-gradient(#100c2185,#100b21e6);backdrop-filter:blur(4px)}
+.kgMedal{color:var(--gold);font:16px Mono;gap:10px}
+.kgMedal svg{width:clamp(35px,4vw,75px)}
+.cx .kgDialog h3{margin:8px 0 12px;color:#ffdea6;font-size:clamp(28px,3vw,56px)}
+.kgLine{max-width:39ch;font:600 clamp(15px,1.15vw,20px)/1.52 Body}
+.kgControls{display:flex;justify-content:center;gap:9px;margin:17px 0 14px}
+.kgControls button{flex:1;background:#1a1021;border-radius:5px;border:1px solid #e0b3895e;padding:12px;font:680 16px Body;min-height:48px;touch-action:manipulation;user-select:none}
+.kgControls button:active{transform:translateY(2px);filter:brightness(.9)}
+.kgControls .kgGold{background:linear-gradient(120deg,#ffedc5,#e5b579);color:#2e1020;border-color:#ffeba5}
+.kgControls :is([data-kg="left"],[data-kg="right"]){touch-action:none;font:24px/1 Body}
+.kgControls b{width:50%;font:15px Mono;text-align:center;color:#ffedc5}
+.kgHelp{color:#d9c8d3;line-height:1.55;font-size:15px}
+.kgPath{position:absolute;left:15%;width:70%;top:22%;bottom:5%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:4% 2.4%}
+.kgPath button{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0;border-radius:9px;cursor:pointer;background:#fbfeff55;border:1px solid #41527066;box-shadow:inset 0 2px 5px #28416320;color:#445879}
+.kgPath button:enabled:hover{background:#fff9decc}.kgPath button:disabled{cursor:default}
+.kgPath button.kgTrack{background:#224161;color:#eff5ff}
+.kgPath svg{width:46%;height:65%;transform:rotate(-16deg)}
+.kgPath b{font:600 clamp(13px,1.35vw,22px) Mono;color:#ffe7a9}
+.kgPath i{font:23px Georgia;color:#35456896}
+@media(max-width:940px){
+.kgGrid{grid-template-columns:1fr;gap:20px}.kgTabs{flex-direction:row;gap:7px}.kgTabs button{padding:10px 12px;gap:9px}.kgNotes{padding:0;border:0;margin:0}.kgNotes b{display:none}.kgNotes q{margin:3px 0;font-size:18px}
+}
+@media(max-width:650px){
+.cx .kg{padding:32px 3.2vw}.kgHeading{margin-bottom:17px}.cx .kgHeading h2{font-size:clamp(25px,6.8vw,40px);margin-top:9px}.kgPins{gap:4px;align-self:center}.kgPins>span{width:clamp(27px,7vw,36px)}.kgHeading .cxNo{font-size:9px;letter-spacing:.045em}
+.kgTabs{gap:5px}.kgTabs button{display:grid;grid-template-rows:27px 1fr;justify-items:center;gap:4px;text-align:center;padding:9px 3px;font-size:clamp(11px,3vw,15px)}.kgTabs button svg{width:26px}.kgTabs [aria-pressed=true]{box-shadow:inset 0 -2px #f4c888}
+.cx .kgTabs small{font-size:10px;margin-top:3px}.kgNotes q{font-size:16px;line-height:1.32}.kgGrid{gap:12px}.kgControls{gap:6px;margin:12px 0}.kgControls button{font-size:13px;padding:8px 6px;min-height:46px}.kgHelp{font-size:13px}
+.kgWindow{aspect-ratio:1.53}.kgHUD>*{font-size:10px;padding:3px 7px}.kgPath{left:10%;width:80%;bottom:4%;top:19%}.kgPath button{border-radius:5px}.kgFlash{font-size:12px;top:17%;padding:3px 9px}.kgLine{font-size:13px;line-height:1.35}.kgDialog{padding:12% 5% 2%}.cx .kgDialog h3{font-size:23px;margin:3px 0 8px}.kgMedal svg{width:28px}
+}
+@media(max-width:370px){.kgWindow{aspect-ratio:1.38}.kgControls button{font-size:12px}.cx .kgTabs small{font-size:9px}.kgTabs button{font-size:10px}.kgLine{font-size:12px}}
+
