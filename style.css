@@ -1493,13 +1493,9 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 .hvTop .hvCount{position:relative;overflow:hidden}
 .hvCount:after{content:'';position:absolute;bottom:0;left:0;height:3px;background:#ffcd73;width:var(--done)}
 .hvCount span{color:#ffcf80}
-.hvPoints{position:absolute;inset:0;pointer-events:none;z-index:2}
-.hvPoints .hvPoint{pointer-events:auto;position:absolute;top:0;left:0;display:grid;place-items:center;padding:0;width:36px;height:36px;font:22px/1 Georgia;background:#38230ad9;color:#ffe197;border-radius:50%;border:1px solid #ffebaf;box-shadow:0 0 0 5px #ffe6b228,0 4px 12px #23140659;transition:background .16s}
-.hvPoints .hvPoint:is(.aimed,:hover){background:#ffde97;color:#3b250c!important;box-shadow:0 0 0 6px #ffe3a645,0 0 19px #ffbd52}
-.hvPoints .hvPoint.found:not(:hover){opacity:.75;font-size:16px}
 .hvBottom{position:absolute;pointer-events:none;bottom:max(var(--edge),env(safe-area-inset-bottom));left:var(--edge);right:var(--edge);z-index:3;display:flex;align-items:end;justify-content:center;gap:14px}
-.hvTip,.hvRotate{font:500 14px/1.45 Body;padding:10px 18px;border:1px solid var(--line);background:var(--pane);border-radius:6px;text-align:center}
-.hvTip b,.hvStick{display:none}
+.hvRotate{font:500 14px/1.45 Body;padding:10px 18px;border:1px solid var(--line);background:var(--pane);border-radius:6px;text-align:center}
+.hvStick{display:none}
 .hvStick{width:114px;height:114px;border-radius:50%;background:#160f096e;border:1px solid #ffe6b899;place-items:center;touch-action:none;pointer-events:auto;flex-shrink:0;box-shadow:inset 0 0 0 11px #23140452}
 .hvStick i{width:42%;height:42%;border-radius:50%;background:#ffe5ace8;box-shadow:0 2px 9px #0005}
 .hvLoading,.hvShade{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:radial-gradient(ellipse at top,#482b1bdb,#0e0c0af7);backdrop-filter:blur(8px)}
@@ -1535,11 +1531,10 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 .hvFlat :is(canvas,.hvHere,.hvRotate){display:none}
 .hvFallback{position:absolute;z-index:3;bottom:var(--edge);left:var(--edge);right:var(--edge);background:var(--pane);padding:15px}
 .hvList{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.hv:not([data-mode=walk]) :is(.hvPoints,.hvFallback){display:none}
+.hv:not([data-mode=walk]) .hvFallback{display:none}
 .hv [hidden]{display:none!important}
 @media(pointer:coarse),(max-width:760px){
-.hvTip b{display:block;font-weight:500}.hvTip span{display:none}.hvStick{display:grid}
-.hvTip{font-size:12px;padding:8px 11px;max-width:210px}
+.hvStick{display:grid}
 .hvBottom{justify-content:space-between}
 }
 @media(max-width:740px){
@@ -1577,15 +1572,20 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 .hvStick{width:86px;height:86px}
 }
 @media(max-width:380px){.hvCount span,.hvLocation small{display:none}.hv .hvTop button{padding:9px 7px}.hvLocation strong{font-size:15px}}
+.hv .hvAim{display:none}
+.hv[data-mode=walk] .hvStage.isLocked .hvAim{display:block;position:absolute;z-index:2;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:4px;background:#fff9e2;border-radius:50%;box-shadow:0 0 2px 1px #000b}
+.hv[data-mode=walk] .hvStage.isLocked .hvAim.ready{background:#ffdf92;box-shadow:0 0 0 2px #3c26078c,0 0 6px #ffc663}
+.hvStage>canvas.hit{cursor:pointer}
+.hv.hvFlat .hvConfig{display:none}
+.hv .hvConfig{margin:12px auto 0;display:block}
+.hv .hvControls section{width:min(100%,560px)}
+.hvControls p{font-size:16px;line-height:1.55}
+.hvControls label{display:block;margin:24px 0}
+.hvControls output{float:right;color:#ffd996}
+.hvControls input{display:block;width:100%;margin-top:12px;accent-color:#ffd996}
+@media(pointer:coarse){.hv .hvCapture{display:none}}
 
-.hv .haBar,.hv .haMarkers,.hv .haControls{position:absolute;z-index:3}
-.hv:not([data-mode=walk]) :is(.haBar,.haMarkers),.hv.haLoading :is(.haBar,.haMarkers),.hv.hvFlat .haMarkers{display:none}
-.hv .haBar{display:flex;justify-content:center;bottom:calc(var(--edge) + 52px);left:50%;transform:translateX(-50%);gap:8px;white-space:nowrap}
-.hv .haBar button{background:#211b14ee;color:#fff4db;box-shadow:0 3px 14px #150f0955}
-.hv .haBar span{color:#ffd886;margin-right:4px}
-.hv .haMarkers{inset:0;pointer-events:none}
-.hv .haMarkers button{position:absolute;pointer-events:auto;inset:0 auto auto 0;background:#201c16dd;color:#ffdc94;border-color:#ffe4ad;box-shadow:0 2px 6px #0005;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;padding:0 0 0 2px}
-.hv .haMarkers button:hover{background:#733d29}
+.hv .haControls{position:absolute;z-index:3}
 .hv .haControls{bottom:0;left:0;right:0;text-align:center;background:linear-gradient(116deg,#191511,#39271d 55%,#191512);border-top:1px solid var(--line);padding:15px var(--edge) max(16px,env(safe-area-inset-bottom));max-height:42%;overflow:auto}
 .hv .haName{font:400 clamp(22px,2.4vw,36px)/1.1 Georgia;color:#ffe4ac;letter-spacing:-.03em}
 .hv .haHint{font:500 15px/1.35 Body;margin-top:8px}
@@ -1601,12 +1601,10 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 .hv:not(.hvFlat) .haFocus,.hv.hvFlat[data-mode=use] .hvPhoto{display:none}
 .hv .haFocus canvas{display:block;object-fit:contain;touch-action:manipulation}
 .hv .hvTop .hvLocation{max-width:45%}
-.hv.hvFlat .haBar{top:calc(var(--bar) + 80px);bottom:auto}
 .hv[data-mode=use]:not([data-device=game]) .hvStage>canvas{animation:haAppear .23s ease}
 @keyframes haAppear{from{opacity:.42}to{opacity:1}}
 @media(max-width:760px),(pointer:coarse){
- .hv:not(.hvFlat) .haBar{bottom:calc(max(var(--edge),env(safe-area-inset-bottom)) + 74px);right:var(--edge);left:auto;transform:none;align-items:end;flex-direction:column;gap:5px}
- .hv .haBar button,.hv .haButtons button{font-size:13px;padding:10px 12px}
+ .hv .haButtons button{font-size:13px;padding:10px 12px}
  .hv .haHint{font-size:13px}
  .hv .haControls{padding-top:12px}
  .hv .haButtons{margin-top:10px;gap:6px}
@@ -1621,7 +1619,5 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
  .hv .haButtons button{padding:8px;font-size:12px}
  .hv .haHint{font-size:12px;margin:0;max-width:32%}
  .hv[data-device=tea] .haName{display:none}
- .hv .hvTip{display:none}
- .hv:not(.hvFlat) .haBar{bottom:var(--edge);flex-direction:row}
 }
 @media(prefers-reduced-motion:reduce){.hv[data-mode=use] .hvStage>canvas{animation:none}}
