@@ -1572,8 +1572,19 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 .hvStick{width:86px;height:86px}
 }
 @media(max-width:380px){.hvCount span,.hvLocation small{display:none}.hv .hvTop button{padding:9px 7px}.hvLocation strong{font-size:15px}}
+.hvPoints{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hvPoints .hvPoint{pointer-events:auto;position:absolute;top:0;left:0;display:grid;place-items:center;padding:0;width:36px;height:36px;font:22px/1 Georgia;background:#38230ad9;color:#ffe197;border-radius:50%;border:1px solid #ffebaf;box-shadow:0 0 0 5px #ffe6b228,0 4px 12px #23140659;transition:background .16s}
+.hvPoints .hvPoint:is(.aimed,:hover){background:#ffde97;color:#3b250c!important;box-shadow:0 0 0 6px #ffe3a645,0 0 19px #ffbd52}
+.hvPoints .hvPoint.found:not(:hover){opacity:.75;font-size:16px}
+.hv .haMarkers{inset:0;pointer-events:none}
+.hv .haMarkers button{position:absolute;pointer-events:auto;inset:0 auto auto 0;background:#201c16dd;color:#ffdc94;border-color:#ffe4ad;box-shadow:0 2px 6px #0005;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;padding:0 0 0 2px}
+.hv .haMarkers button:hover{background:#733d29}
+.hv .haMarkers{position:absolute;z-index:2}
+.hv:not([data-mode=walk]) :is(.hvPoints,.haMarkers),.hv:is(.hvFlat,.haLoading) :is(.hvPoints,.haMarkers){display:none}
+.hv .isLocked :is(.hvPoints,.haMarkers) button{pointer-events:none}
+.hv .haMarkers button.aimed{background:#733d29}
 .hv .hvAim{display:none}
-.hv[data-mode=walk] .hvStage.isLocked .hvAim{display:block;position:absolute;z-index:2;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:4px;background:#fff9e2;border-radius:50%;box-shadow:0 0 2px 1px #000b}
+.hv[data-mode=walk] .hvStage.isLocked .hvAim{display:block;position:absolute;z-index:3;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:4px;background:#fff9e2;border-radius:50%;box-shadow:0 0 2px 1px #000b}
 .hv[data-mode=walk] .hvStage.isLocked .hvAim.ready{background:#ffdf92;box-shadow:0 0 0 2px #3c26078c,0 0 6px #ffc663}
 .hvStage>canvas.hit{cursor:pointer}
 .hv.hvFlat .hvConfig{display:none}
