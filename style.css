@@ -1366,3 +1366,103 @@ body:has(.trFull[open]){overflow:hidden}
 @media(max-width:760px){.trPlate{height:clamp(340px,95vw,480px)}.trJump{position:absolute;right:0;bottom:0;font-size:11px;padding:5px;max-width:38%;min-height:35px}
 .trPlate .trMini{gap:4px}.trPlate .trMini a{width:30px;height:33px;font-size:12px}.trChapters a{font-size:clamp(15px,4.4vw,19px)}.trZoom button{min-height:38px}}
 @media(max-width:375px){.trJump{position:static;max-width:100%;margin-top:8px}.trPlateFoot{bottom:4%}.trPlate strong{font-size:30px}.trChapters a{padding:10px 7px}}
+
+.twPerson .alShortcuts,.alControls,.alRail,.alGuess,.alTabs,.alTitle,.alDisplay{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.twPerson .alShortcuts{margin-top:22px;gap:14px 22px;color:var(--gold);font:600 14px/1.5 Body}
+.twPerson .alShortcuts a,.twPerson .alBadge a,.twPerson .alLink{border-bottom:1px solid;padding-block:4px}
+.twPerson .alNav{display:flex;position:sticky;top:0;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(10px,2.4vw,48px);background:#191511f7;z-index:6;border-block:1px solid #d5ac674a;padding:6px;color:#fae3bf}
+.twPerson .alNav a{font:600 14px/1.3 Body;padding:10px 0}
+.twPerson .alNav a:hover,.twPerson .alShortcuts a:hover{color:white;text-shadow:0 0 11px #ffd591}
+.twPerson.cx>section{scroll-margin-top:53px}
+.alBadge{display:grid;align-items:center;grid-template-columns:clamp(170px,20vw,290px) 1fr;gap:6%;padding:0 4% 4%;margin-bottom:4%;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 12% 65%,#ad793d3d,transparent 55%)}
+.twPerson .alTurn{display:block;width:100%;padding:0;perspective:900px;background:none;border:0;transform:rotate(-4deg);margin:14px 0}
+.alTurn span{display:grid;position:relative;transform-style:preserve-3d;transition:transform .65s;box-shadow:0 16px 27px #45240959;border-radius:6%}
+.alTurn img{grid-area:1/1;width:100%;height:auto;border-radius:6%;backface-visibility:hidden}
+.alTurn img+img,.alTurn[aria-pressed=true] span{transform:rotateY(180deg)}
+.alTurn:hover span{scale:1.027}
+.twPerson .alBadge a,.twPerson .alLink{color:var(--accent);font:650 15px/1.6 Body}
+.twPerson .alLab{background:radial-gradient(ellipse at 12% 64%,#263944,transparent 60%),#0f1418;--accent:var(--gold);color:#e1e9ee}
+.alTitle,.alDisplay{justify-content:space-between}
+.twPerson .alTitle h2,.twPerson .alStories h2{margin-bottom:.28em}
+.alMarks,.alDisplay,.alTrack,.alCode,.alMeters{font:600 13px/1.6 monospace;letter-spacing:.08em;color:var(--gold)}
+.alTabs{margin:24px 0 clamp(24px,3vw,48px);border-bottom:1px solid #f7dab536;gap:0}
+.twPerson :is(.alTabs,.alControls,.alGuess,.alRail,.alResponses) button,.twPerson .alAgain{color:inherit;border:1px solid #ebd6bc57;font:600 15px/1.35 Body;padding:12px 18px;border-radius:4px;background:#ffffff06;transition:color .18s,background .18s}
+.twPerson .alTabs button{border:0;border-bottom:2px solid transparent;padding:16px 24px;border-radius:4px 4px 0 0}
+.alTabs small{margin-right:7px;opacity:.72;font:13px monospace}
+.twPerson .alTabs button[aria-pressed=true]{color:var(--gold);border-color:currentColor;background:#dfb07219}
+.alTabs .cleared:after{content:" ✓";color:#99edbc}
+.twPerson :is(.alTabs,.alControls,.alGuess,.alResponses) button:hover{background:#ffdfae20;color:white}
+.twPerson :is(.alControls,.alResponses) button[aria-pressed=true],.twPerson .alControls button:first-child{color:#211509;background:linear-gradient(110deg,#ffedc8,#e1b572)}
+.twPerson .alGuess button.correct{background:#9df2c9;color:#122519}
+.alMotor,.alRock,.alMeet,.alRoom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,74px)}
+.twPerson .alPane h3,.twPerson .alMemo h3{margin:.5em 0}
+.twPerson .alHint{font-size:15px;color:#bdd2e2}
+.alGlass{position:relative;border-radius:10px;overflow:hidden;border:1px solid #8da7b49c;background:linear-gradient(#c0e0fc0e 1px,transparent 1px),linear-gradient(90deg,#c0e0fc0e 1px,transparent 1px),radial-gradient(#33515e,#131b22 80%);background-size:28px 28px,28px 28px,cover;box-shadow:0 13px 36px #0005,inset 0 0 38px #050709bb}
+.alViewer{position:relative;min-width:0;max-width:100%;aspect-ratio:1.42;min-height:235px;width:100%}
+.alViewer canvas,.alScheme{position:absolute;inset:0;width:100%;height:100%;display:block}
+.alViewer canvas{cursor:grab;touch-action:none}
+.alViewer canvas:active{cursor:grabbing}
+.alCode,.alMeters{position:absolute;pointer-events:none}
+.alStepCount{position:absolute;top:10px;right:16px;font:600 11px/1.6 monospace;color:#ffe4ae;pointer-events:none}.alCode{left:16px;top:10px;font-size:11px}
+.alMeters{bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.alMeters span{display:block;background:#0b141a;border:1px solid #7391a26e;color:#b9cfdb;border-radius:3px;padding:2px 12px}
+.alMeters .on{background:#ffdb88;color:#241810;box-shadow:0 0 22px #ffc14a}
+.alControls{margin-top:18px}
+.twPerson .alAgain{padding:10px 0;background:none;color:#f6cb90;border:none}
+.twPerson output{display:block;margin-top:12px;color:#ffdfa8;font:500 16px/1.6 Body}
+.twPerson output:empty{margin:0}
+.alAmp{padding:5%;border:1px solid #a68b69;background:repeating-linear-gradient(45deg,#16191b 0 1px,#1e2224 1px 3px);border-radius:16px;box-shadow:inset 0 0 0 6px #101214,0 12px 38px #0005}
+.alDisplay b{font:italic 600 21px Georgia;letter-spacing:.09em}
+.alKeys{display:grid;grid-template-columns:repeat(5,1fr);gap:3%;margin-block:20px}
+.twPerson .alKeys button{background:linear-gradient(105deg,#473526,#1c1c1b 80%);box-shadow:0 5px 0 #090b0c;border:1px solid #79644b;border-radius:5px;color:#ffe0ad;font:18px Georgia;display:grid;justify-items:center;gap:10px;padding:12px 0}
+.alKeys i{display:block;width:calc(6px - var(--dy)*.75px);height:clamp(80px,11vw,175px);background:repeating-linear-gradient(170deg,#c38148 0 1px,#ffdb8d 1px 2px);box-shadow:3px 4px 5px #0009}
+.alKeys small{font:12px monospace}
+.twPerson .alKeys button.lit{background:#ffcf74;color:#281709;box-shadow:0 0 24px #ffc359;transform:translateY(4px)}
+.alTrack{text-align:center;background:#101414;padding:9px;font-size:18px}
+.twPerson .alMeet{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.alPlace{position:relative;min-width:0;max-width:100%;isolation:isolate;min-height:320px;display:grid;align-items:end;overflow:hidden;background:#130e0a;outline:1px solid #ffdb9359;outline-offset:-10px}
+.alPlace img,.alPlace:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.alPlace:after{content:"";background:linear-gradient(transparent 35%,#110905f7)}
+.alPlace div{padding:8%}
+.twPerson .alPlace h3{margin:.4em 0 0;color:#ffefd7}
+.alLines{align-self:center}
+.twPerson .alQuote{font:italic 400 clamp(22px,2vw,34px)/1.34 Georgia;color:var(--gold)}
+.alResponses{display:grid;gap:10px}
+.twPerson .alResponses button{text-align:left}
+.alLines output{border-left:2px solid #d9ad6d;padding-left:16px}
+.alStill{position:relative;box-shadow:0 15px 25px #2812093b;outline:1px solid #e8bb7e5e;outline-offset:-8px}
+.alStill svg{display:block;height:auto}
+.twPerson .alStill button{transform:translate(-50%,-50%);position:absolute;padding:0;width:38px;height:38px;border-radius:50%;background:#291709cd;color:#ffe4ae;box-shadow:0 0 0 5px #ffdfa326;border:1px solid #ffde9a;font-size:20px}
+.twPerson .alStill button[aria-pressed=true],.twPerson .alStill button:hover{background:#ffdf98;color:#371e0d;box-shadow:0 0 32px #ffdc7f}
+.twPerson .alRail button{padding:9px 13px;border-color:var(--line)}
+.twPerson .alRail button:is([aria-pressed=true],:hover){background:#6e311e;color:#fff4d8}
+.alSteam{animation:alRise 3.6s ease infinite both}
+@keyframes alRise{0%{opacity:0}50%{opacity:.33}100%{opacity:0;transform:translateY(-46px)}}
+.alFriends{margin-top:var(--air);padding-top:var(--air);border-top:1px solid var(--line)}
+.alWarn{background:linear-gradient(115deg,#431f1a,#241516);color:#fee9cf}
+.twPerson .alWarn h2{margin-bottom:.4em}
+.twPerson .alWarn p{margin-bottom:0;max-width:76ch}
+@media(max-width:980px){
+.twPerson .alTabs button{padding:13px 12px}
+.alMotor,.alRock,.alRoom,.twPerson .alMeet{grid-template-columns:minmax(0,1fr)}
+.alViewer{max-height:430px}
+.alPlace{min-height:0;aspect-ratio:1.7}
+.alStill,.alAmp{width:min(100%,650px);margin:auto}
+}
+@media(max-width:650px){
+.alBadge{grid-template-columns:1fr;padding:12px 0 28px;gap:24px;margin-bottom:28px}
+.twPerson .alTurn{width:min(61%,220px);margin:12px auto}
+.twPerson .alNav{gap:0 clamp(5px,2.1vw,12px);padding-block:4px}
+.twPerson .alNav a{font-size:12px;padding:7px 0}
+.twPerson.cx>section{scroll-margin-top:41px}
+.twPerson :is(.alTabs,.alControls,.alGuess) button{font-size:14px;padding:11px 12px}
+.alTabs{gap:6px;border:0}
+.twPerson .alTabs button{border:1px solid #e2c89b3b;border-radius:4px;flex-grow:1;padding:10px 8px}
+.alTabs small{display:none}
+.alMeters{bottom:6px}.alMeters span{font-size:11px;padding:1px 8px}
+.alPlace{aspect-ratio:auto;min-height:clamp(220px,61vw,375px)}
+.twPerson .alStill button{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){.alSteam{animation:none}.alTurn span{transition:none}}
+
+@media(max-width:350px){.twPerson .alNav a{font-size:11px}.twPerson .alNav{gap:0 5px}}
