@@ -1466,3 +1466,114 @@ body:has(.trFull[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.alSteam{animation:none}.alTurn span{transition:none}}
 
 @media(max-width:350px){.twPerson .alNav a{font-size:11px}.twPerson .alNav{gap:0 5px}}
+
+.twPerson .hvInvite{position:relative;display:grid;isolation:isolate;overflow:hidden;border:5px solid #342116;box-shadow:0 12px 25px #32180b2e;margin:0 0 var(--air);background:#24140b;color:#fcf2dc;outline:1px solid #f9d4879c;outline-offset:-13px}
+.hvInvite img,.hvInvite:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .65s}
+.hvInvite:hover img{transform:scale(1.035)}
+.hvInvite:before{content:'';background:linear-gradient(90deg,#180e09f5,rgba(24,14,9,.78) 30%,transparent 87%);z-index:-1}
+.hvInvite span{padding:clamp(34px,6vw,105px) 6%}
+.hvInvite strong{display:block;font:400 clamp(32px,4.7vw,85px)/1.07 Georgia;letter-spacing:-.049em;margin:15px 0 30px}
+.hvInvite b{color:#ffdc9b;border-bottom:1px solid;padding-block:6px;font:600 clamp(14px,1.3vw,20px) Body}
+.hvInvite small,.hv small,.hvLog span{font:600 12px/1.5 monospace;letter-spacing:.1em;color:#edc58b}
+html.hvLock,html.hvLock body{overflow:hidden;overscroll-behavior:none}
+dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;color:#f8edd6;background:#171312;font:500 16px/1.5 Body,sans-serif;--edge:clamp(14px,2.4vw,48px);--pane:#171310eb;--line:#ffd89050}
+.hv::backdrop{background:#151312}
+.hvStage{position:absolute;inset:0;outline:0;isolation:isolate;overflow:hidden;user-select:none;--bar:max(var(--edge),env(safe-area-inset-top))}
+.hvStage:after{content:'';pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse at center,#ffe7c108,transparent 58%,#1609014a),linear-gradient(#130b0587,transparent 19%,transparent 75%,#140c0773);z-index:1}
+.hvStage canvas,.hvPhoto{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab;object-fit:cover}
+.hvStage canvas:active{cursor:grabbing}
+.hv button{cursor:pointer;line-height:1.32;color:inherit;background:var(--pane);border:1px solid var(--line);font:600 15px/1.35 Body,sans-serif;padding:12px 17px;border-radius:6px;touch-action:manipulation}
+.hv :focus-visible{outline:2px solid #fcd18d;outline-offset:2px}
+.hv button:hover:not(:disabled),.hv button.active{border-color:#f6cb84;color:#ffde9a}
+.hvTop{display:flex;align-items:center;gap:10px;position:absolute;left:var(--edge);right:var(--edge);top:var(--bar);z-index:6;pointer-events:none}
+.hvTop button,.hvLocation{pointer-events:auto}
+.hvLocation{margin-right:auto;display:grid;padding:9px 20px;background:var(--pane);border-left:2px solid #e8ba72;min-width:0}
+.hvLocation strong{font:400 23px/1.25 Georgia}
+.hvTop .hvClose{font:400 27px/1 Georgia;padding:9px;width:47px}
+.hvTop .hvCount{position:relative;overflow:hidden}
+.hvCount:after{content:'';position:absolute;bottom:0;left:0;height:3px;background:#ffcd73;width:var(--done)}
+.hvCount span{color:#ffcf80}
+.hvPoints{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hvPoints .hvPoint{pointer-events:auto;position:absolute;top:0;left:0;display:grid;place-items:center;padding:0;width:36px;height:36px;font:22px/1 Georgia;background:#38230ad9;color:#ffe197;border-radius:50%;border:1px solid #ffebaf;box-shadow:0 0 0 5px #ffe6b228,0 4px 12px #23140659;transition:background .16s}
+.hvPoints .hvPoint:is(.aimed,:hover){background:#ffde97;color:#3b250c!important;box-shadow:0 0 0 6px #ffe3a645,0 0 19px #ffbd52}
+.hvPoints .hvPoint.found:not(:hover){opacity:.75;font-size:16px}
+.hvBottom{position:absolute;pointer-events:none;bottom:max(var(--edge),env(safe-area-inset-bottom));left:var(--edge);right:var(--edge);z-index:3;display:flex;align-items:end;justify-content:center;gap:14px}
+.hvTip,.hvRotate{font:500 14px/1.45 Body;padding:10px 18px;border:1px solid var(--line);background:var(--pane);border-radius:6px;text-align:center}
+.hvTip b,.hvStick{display:none}
+.hvStick{width:114px;height:114px;border-radius:50%;background:#160f096e;border:1px solid #ffe6b899;place-items:center;touch-action:none;pointer-events:auto;flex-shrink:0;box-shadow:inset 0 0 0 11px #23140452}
+.hvStick i{width:42%;height:42%;border-radius:50%;background:#ffe5ace8;box-shadow:0 2px 9px #0005}
+.hvLoading,.hvShade{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:radial-gradient(ellipse at top,#482b1bdb,#0e0c0af7);backdrop-filter:blur(8px)}
+.hvShade{align-items:safe center;overflow-y:auto;padding:calc(var(--bar) + 77px) var(--edge) 34px}
+.hvShade section{width:min(920px,100%);margin:auto}
+.hv h2{color:#fff3dc;font:400 clamp(30px,4vw,62px)/1.07 Georgia;letter-spacing:-.04em;margin:10px 0 24px;text-wrap:balance}
+.hvLayout{display:grid;grid-template-columns:1.17fr 1fr;gap:5%;align-items:center}
+.hvPlan{width:100%;display:block}
+.hvPlan g{cursor:pointer;fill:#33251f}
+.hvPlan g:is(:hover,.active){fill:#92502d}
+.hvPlan text{fill:#fff0c8;font:500 .54px monospace;text-anchor:middle}
+.hvPlan path{stroke:#d9b685;stroke-width:.088;fill:none;pointer-events:none}
+.hvPlan path.hvHere{fill:#ffefa3;stroke:#291913;stroke-width:.04}
+.hvLayout .hvDest{display:flex;gap:12px;align-items:center;border:0;border-top:1px solid var(--line);padding:11px 6px;background:none;border-radius:0;text-align:left;width:100%}
+.hvDest span{color:#dfb06a;font:13px monospace}
+.hvDest small{margin-left:auto;white-space:nowrap}
+.hvLog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hvLog button{display:grid;gap:6px;text-align:left}
+.hvLog b{font:400 21px Georgia}
+.hvLog button:disabled{opacity:.52;cursor:default}
+.hv[data-mode=look] canvas{width:54%}
+.hv[data-mode=look] .hvStage{background:#26201e}
+.hv[data-mode=look] .hvStage:after{background:radial-gradient(circle at 27% 50%,transparent 16%,#120c08a8 65%)}
+.hvLook{position:absolute;inset:0;pointer-events:none;z-index:3}
+.hvDetail{position:absolute;right:5%;width:41%;top:54%;max-height:70%;transform:translateY(-50%);padding:clamp(22px,3vw,55px);pointer-events:auto;overflow:auto;background:linear-gradient(125deg,#3b281c,#201714);border:1px solid var(--line);outline:1px solid #ffd59333;outline-offset:-9px;user-select:text}
+.hvDetail p{font-size:clamp(16px,1.32vw,23px);line-height:1.65;margin:0 0 24px}
+.hvDetail button{background:#ffd999;color:#28180e!important}
+.hvDetail .hvComplete,.hvReward{display:block;color:#ffde96;margin-bottom:20px}
+.hvRotate{position:absolute;bottom:5%;left:27%;transform:translateX(-50%)}
+.hvFlat .hvPhoto{object-fit:contain;background:#251c15}
+.hvFlat[data-mode=look] .hvPhoto{width:53%}
+@media(max-aspect-ratio:1/1){.hvFlat[data-mode=look] .hvPhoto{width:100%}}
+.hvFlat :is(canvas,.hvHere,.hvRotate){display:none}
+.hvFallback{position:absolute;z-index:3;bottom:var(--edge);left:var(--edge);right:var(--edge);background:var(--pane);padding:15px}
+.hvList{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hv:not([data-mode=walk]) :is(.hvPoints,.hvFallback){display:none}
+.hv [hidden]{display:none!important}
+@media(pointer:coarse),(max-width:760px){
+.hvTip b{display:block;font-weight:500}.hvTip span{display:none}.hvStick{display:grid}
+.hvTip{font-size:12px;padding:8px 11px;max-width:210px}
+.hvBottom{justify-content:space-between}
+}
+@media(max-width:740px){
+.hvTop{gap:6px}
+.hvTop button,.hvList button{font-size:13px;padding:10px}
+.hvTop .hvClose{padding:5px;width:39px}
+.hvLocation{background:none;border:none;text-shadow:0 1px 5px black;padding:0}
+.hvLocation strong{font-size:17px}
+.hvLocation small{font-size:10px;letter-spacing:0}
+.hv:not([data-mode=walk]) .hvLocation{display:none}
+.hvBack{margin-right:auto}
+.hvLayout{grid-template-columns:1fr;gap:14px}
+.hvPlan{max-height:29vh}
+.hvLog{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hvLog button{padding:11px}
+.hvLog b{font-size:18px}
+.hvLog span{font-size:10px}
+.hvShade{padding-top:76px}
+.hvShade h2{margin-bottom:12px}
+.hvInvite:before{background:linear-gradient(0deg,#180e09f5,transparent 96%)}
+.hvInvite span{padding-top:40vw}
+}
+@media(max-aspect-ratio:1/1){
+.hv[data-mode=look] canvas,.hv[data-mode=look] .hvPhoto{width:100%;height:39%;top:7%}
+.hvDetail{top:46%;bottom:0;right:0;width:100%;max-height:none;transform:none;padding:26px 26px max(34px,env(safe-area-inset-bottom))}
+.hvDetail h2{margin-bottom:12px}
+.hvRotate{bottom:55%;font-size:12px;padding:4px 8px;left:50%;white-space:nowrap}
+}
+@media(max-height:520px) and (orientation:landscape){
+.hvTop .hvLocation{padding:4px 9px}
+.hvLocation strong{font-size:15px}.hvLocation small{font-size:10px}
+.hvDetail{top:23%;bottom:4%;right:2%;width:46%;max-height:none;transform:none;padding:20px}
+.hvDetail h2{font-size:24px;margin:6px 0}
+.hvDetail p{font-size:15px}
+.hvStick{width:86px;height:86px}
+}
+@media(max-width:380px){.hvCount span,.hvLocation small{display:none}.hv .hvTop button{padding:9px 7px}.hvLocation strong{font-size:15px}}
