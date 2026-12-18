@@ -1577,3 +1577,51 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 .hvStick{width:86px;height:86px}
 }
 @media(max-width:380px){.hvCount span,.hvLocation small{display:none}.hv .hvTop button{padding:9px 7px}.hvLocation strong{font-size:15px}}
+
+.hv .haBar,.hv .haMarkers,.hv .haControls{position:absolute;z-index:3}
+.hv:not([data-mode=walk]) :is(.haBar,.haMarkers),.hv.haLoading :is(.haBar,.haMarkers),.hv.hvFlat .haMarkers{display:none}
+.hv .haBar{display:flex;justify-content:center;bottom:calc(var(--edge) + 52px);left:50%;transform:translateX(-50%);gap:8px;white-space:nowrap}
+.hv .haBar button{background:#211b14ee;color:#fff4db;box-shadow:0 3px 14px #150f0955}
+.hv .haBar span{color:#ffd886;margin-right:4px}
+.hv .haMarkers{inset:0;pointer-events:none}
+.hv .haMarkers button{position:absolute;pointer-events:auto;inset:0 auto auto 0;background:#201c16dd;color:#ffdc94;border-color:#ffe4ad;box-shadow:0 2px 6px #0005;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;padding:0 0 0 2px}
+.hv .haMarkers button:hover{background:#733d29}
+.hv .haControls{bottom:0;left:0;right:0;text-align:center;background:linear-gradient(116deg,#191511,#39271d 55%,#191512);border-top:1px solid var(--line);padding:15px var(--edge) max(16px,env(safe-area-inset-bottom));max-height:42%;overflow:auto}
+.hv .haName{font:400 clamp(22px,2.4vw,36px)/1.1 Georgia;color:#ffe4ac;letter-spacing:-.03em}
+.hv .haHint{font:500 15px/1.35 Body;margin-top:8px}
+.hv .haHint:empty{display:none}
+.hv .haButtons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:13px}
+.hv .haButtons button.active{background:#ffde9f;color:#28180e!important}
+.hv .haAccess{background:#382713;color:#ffda8f!important;display:inline-block;margin:0 6px 12px 0}
+.hv .hvDetail button{margin-bottom:8px}
+.hv[data-mode=use] .hvStage>canvas,.hv .haFocus{position:absolute;left:0;top:calc(var(--bar) + 76px);width:100%;height:calc(100% - var(--bar) - 76px - var(--actions,135px));cursor:default}
+.hv[data-mode=use] .hvStage:after{display:none}
+.hv[data-mode=use] .hvStage{background:radial-gradient(ellipse at center,#352821,#100d0b)}
+.hv[data-device=game] .hvStage canvas{cursor:pointer;touch-action:manipulation}
+.hv:not(.hvFlat) .haFocus,.hv.hvFlat[data-mode=use] .hvPhoto{display:none}
+.hv .haFocus canvas{display:block;object-fit:contain;touch-action:manipulation}
+.hv .hvTop .hvLocation{max-width:45%}
+.hv.hvFlat .haBar{top:calc(var(--bar) + 80px);bottom:auto}
+.hv[data-mode=use]:not([data-device=game]) .hvStage>canvas{animation:haAppear .23s ease}
+@keyframes haAppear{from{opacity:.42}to{opacity:1}}
+@media(max-width:760px),(pointer:coarse){
+ .hv:not(.hvFlat) .haBar{bottom:calc(max(var(--edge),env(safe-area-inset-bottom)) + 74px);right:var(--edge);left:auto;transform:none;align-items:end;flex-direction:column;gap:5px}
+ .hv .haBar button,.hv .haButtons button{font-size:13px;padding:10px 12px}
+ .hv .haHint{font-size:13px}
+ .hv .haControls{padding-top:12px}
+ .hv .haButtons{margin-top:10px;gap:6px}
+ .hv:not([data-mode=walk]) .hvLocation{display:none}
+ .hv .hvBack{margin-right:auto}
+ .hv[data-mode=use] .hvStage>canvas,.hv .haFocus{top:calc(var(--bar) + 50px);height:calc(100% - var(--bar) - 50px - var(--actions,135px))}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .hv .haControls{padding:7px 10px 8px;display:flex;align-items:center;justify-content:center;gap:12px}
+ .hv .haName{font-size:17px}
+ .hv .haButtons{margin:0;gap:4px}
+ .hv .haButtons button{padding:8px;font-size:12px}
+ .hv .haHint{font-size:12px;margin:0;max-width:32%}
+ .hv[data-device=tea] .haName{display:none}
+ .hv .hvTip{display:none}
+ .hv:not(.hvFlat) .haBar{bottom:var(--edge);flex-direction:row}
+}
+@media(prefers-reduced-motion:reduce){.hv[data-mode=use] .hvStage>canvas{animation:none}}
