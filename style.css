@@ -1341,8 +1341,8 @@ body:has(.caZoom[open]){overflow:hidden}
 .twTravel .trPeople{padding:clamp(28px,5vw,84px);background:radial-gradient(ellipse at 30% 0,var(--twShadow),transparent 80%),#100e10}
 .twTravel.cx .trPeople h2{margin:12px 0 32px;font-size:clamp(40px,4.4vw,82px);color:#fff3dd}
 .trFaces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.35vw,25px)}
-.tr1 .trPeople .trFaces,.tr2 .trPeople .trFaces{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tr1 .trPeople .trFace{grid-column:span 2;aspect-ratio:1.15}
+.tr2 .trPeople .trFaces{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tr1 .trPeople .trFaces{grid-template-columns:repeat(3,minmax(0,1fr))}
 .trPaper .trFaces,.alFriends .trFaces{grid-template-columns:repeat(auto-fit,minmax(min(42%,145px),1fr));gap:14px;margin:16px 0 30px}
 .trPaper .trFaces:has(:only-child){grid-template-columns:min(100%,264px)}
 .tw.cx button.trFace{padding:0;display:block;position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:.72;background:#241912;border:0;text-align:left;color:#fff4db;box-shadow:0 6px 12px #10090524}
@@ -1386,15 +1386,19 @@ dialog.folioView[data-realm="2"]{--metal:#c2dcec;--wash:#203a4a}
 .folioView .folioExit{position:absolute;top:10px;right:11px;width:42px;height:42px;z-index:2;font:normal 30px/1 Georgia;color:#fff4df;background:#151315df;border:1px solid #ffe6bc78;border-radius:50%}
 .folioNav button:hover,.folioView .folioExit:hover{color:white;background:#ffffff15}
 @media(min-width:901px){
- .tw.cx.tr1 .trPeople .trFace{aspect-ratio:1.2}
+ .tw.cx.tr1 .trPeople .trFace{aspect-ratio:.81}
  .tw.cx.tr1 .trPeople .trFace img{object-position:center 21%}
- .tw.cx.tr1 .trPeople .trFace span{padding:23% 6% 6%;font-size:clamp(26px,2.9vw,54px)}
+ .tw.cx.tr1 .trPeople .trFace span{padding:23% 6% 6%;font-size:clamp(24px,2.45vw,45px)}
 }
 @media(max-width:980px){
  .tr0 .trPeople .trFaces{grid-template-columns:repeat(3,minmax(0,1fr))}
  .tr2 .trPeople .trFaces{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:720px){
+ .tr1 .trPeople .trFaces{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tw.cx.tr1 .trPeople .trFace:first-child{grid-column:1/-1;aspect-ratio:1.45}
+ .tw.cx.tr1 .trPeople .trFace:first-child img{object-position:center 3%}
+ .tw.cx.tr1 .trPeople .trFace:first-child span{padding:24% 6% 6%;font-size:26px}
  .lindRadar:before{padding-bottom:99%}
  .lindRadar .dialID,.lindRadar .dialStars{display:none}
  .lindRadar button:not([data-node="0"]){width:16%}
