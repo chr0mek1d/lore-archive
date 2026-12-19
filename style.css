@@ -1139,6 +1139,15 @@ body:has(.caZoom[open]){overflow:hidden}
 .twCoast{background:#172734;isolation:isolate}
 .twHarbor{display:block;width:calc(100% + var(--air) * 2);height:clamp(200px,24vw,480px);margin:0 calc(-1 * var(--air)) 26px;background:linear-gradient(#172734,#b68d72 80%)}
 
+.tw.cx .twdProfiles .twdProfile summary{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);font:normal clamp(23px,2.1vw,36px)/1.07 var(--serif);padding:16px 31px 16px 0}
+.tw.cx .twdProfiles .twdProfile summary:after{top:calc(50% - .6em)}
+.tw.cx .twdProfile summary img{width:clamp(76px,8vw,108px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 21%;border-radius:50% 50% 3px 3px / 36% 36% 3px 3px;outline:1px solid #986d48;outline-offset:3px;flex-shrink:0;margin:3px}
+.tw.cx .twdProfile summary small{font:500 14px/1.45 Body;letter-spacing:0;color:#7a492b}
+.tw.cx .twdProfile[open] summary img{display:none}
+.tw.cx .twdProfile[open] summary{padding-bottom:18px}
+.tw.cx .twdProfile>div>img,.alFriend{display:block;width:min(100%,440px);height:auto;max-height:72svh;object-fit:contain;object-position:left center;margin:0 0 20px}
+.tw.cx .twdProfile>div p{margin-bottom:1em}
+.tw.cx .twdProfiles details[hidden]{display:none!important}
 .twNames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:5vw}
 .tw .twNames summary{font:normal clamp(23px,2vw,40px)/1.15 var(--serif)}
 .twNames summary small{display:block;margin-top:6px;color:#664331;letter-spacing:.04em}
@@ -1573,16 +1582,13 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 }
 @media(max-width:380px){.hvCount span,.hvLocation small{display:none}.hv .hvTop button{padding:9px 7px}.hvLocation strong{font-size:15px}}
 .hvPoints{position:absolute;inset:0;pointer-events:none;z-index:2}
-.hvPoints .hvPoint{pointer-events:auto;position:absolute;top:0;left:0;display:grid;place-items:center;padding:0;width:36px;height:36px;font:22px/1 Georgia;background:#38230ad9;color:#ffe197;border-radius:50%;border:1px solid #ffebaf;box-shadow:0 0 0 5px #ffe6b228,0 4px 12px #23140659;transition:background .16s}
-.hvPoints .hvPoint:is(.aimed,:hover){background:#ffde97;color:#3b250c!important;box-shadow:0 0 0 6px #ffe3a645,0 0 19px #ffbd52}
-.hvPoints .hvPoint.found:not(:hover){opacity:.75;font-size:16px}
+.hvStage .hvPoint{pointer-events:auto;position:absolute;top:0;left:0;display:grid;place-items:center;padding:0;width:36px;height:36px;font:22px/1 Georgia;background:#38230ad9;color:#ffe197;border-radius:50%;border:1px solid #ffebaf;box-shadow:0 0 0 5px #ffe6b228,0 4px 12px #23140659;transition:background .16s}
+.hvStage .hvPoint:is(.aimed,:hover){background:#ffde97;color:#3b250c!important;box-shadow:0 0 0 6px #ffe3a645,0 0 19px #ffbd52}
+.hvStage .hvPoint.found:not(:hover){opacity:.75;font-size:16px}
 .hv .haMarkers{inset:0;pointer-events:none}
-.hv .haMarkers button{position:absolute;pointer-events:auto;inset:0 auto auto 0;background:#201c16dd;color:#ffdc94;border-color:#ffe4ad;box-shadow:0 2px 6px #0005;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;padding:0 0 0 2px}
-.hv .haMarkers button:hover{background:#733d29}
 .hv .haMarkers{position:absolute;z-index:2}
 .hv:not([data-mode=walk]) :is(.hvPoints,.haMarkers),.hv:is(.hvFlat,.haLoading) :is(.hvPoints,.haMarkers){display:none}
 .hv .isLocked :is(.hvPoints,.haMarkers) button{pointer-events:none}
-.hv .haMarkers button.aimed{background:#733d29}
 .hv .hvAim{display:none}
 .hv[data-mode=walk] .hvStage.isLocked .hvAim{display:block;position:absolute;z-index:3;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:4px;background:#fff9e2;border-radius:50%;box-shadow:0 0 2px 1px #000b}
 .hv[data-mode=walk] .hvStage.isLocked .hvAim.ready{background:#ffdf92;box-shadow:0 0 0 2px #3c26078c,0 0 6px #ffc663}
@@ -1595,6 +1601,10 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 .hvControls output{float:right;color:#ffd996}
 .hvControls input{display:block;width:100%;margin-top:12px;accent-color:#ffd996}
 @media(pointer:coarse){.hv .hvCapture{display:none}}
+
+.hv .hvPoint{transition:none}
+.hv .hvPoint:focus-visible{outline-offset:3px}
+.hv .hvPoint.compact{width:24px;height:24px;font-size:16px;box-shadow:0 0 0 2px #ffe6b228}
 
 .hv .haControls{position:absolute;z-index:3}
 .hv .haControls{bottom:0;left:0;right:0;text-align:center;background:linear-gradient(116deg,#191511,#39271d 55%,#191512);border-top:1px solid var(--line);padding:15px var(--edge) max(16px,env(safe-area-inset-bottom));max-height:42%;overflow:auto}
