@@ -1686,6 +1686,8 @@ dialog.hv{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:1
 .hv .hvPoint:focus-visible{outline-offset:3px}
 .hv .hvPoint.compact{width:24px;height:24px;font-size:16px;box-shadow:0 0 0 2px #ffe6b228}
 
+.hv[data-mode=walk] .hvStage.isLocked canvas{cursor:none}
+
 .hv .haControls{position:absolute;z-index:3}
 .hv .haControls{bottom:0;left:0;right:0;text-align:center;background:linear-gradient(116deg,#191511,#39271d 55%,#191512);border-top:1px solid var(--line);padding:15px var(--edge) max(16px,env(safe-area-inset-bottom));max-height:42%;overflow:auto}
 .hv .haName{font:400 clamp(22px,2.4vw,36px)/1.1 Georgia;color:#ffe4ac;letter-spacing:-.03em}
