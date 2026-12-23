@@ -12,4 +12,4 @@ window.TRAM={"4": "img/5a6cafb53543da0d.webp", "5": "img/55804bf3b5899df1.webp",
 Object.assign(window.NORTH_ART,{"winter": "img/3876c92effa29b17.webp", "river": "img/abac3b508699a5a1.webp", "gig": "img/1a1402bad76d1293.webp"});
 Object.assign(window.FACES,{axel1:window.TRAM[4],axel2:window.TRAM[6],axel3:window.TRAM[5]});
 window.ART.axelRoom="img/e2650b1622f6ce4c.png";
-window.SIGNS.thy="img/42ab022370bab291.webp";window.AX_ART={"cover":"img/66a606e4f15e273d.webp","street":"img/8e40bfc3057bee91.webp","bike":"img/d4e0033840700638.webp","tools":"img/04eea6f9fa36e65b.webp","audio":"img/3fc2b0d39c242bf5.webp","coffee":"img/1e6be5bef911ee94.webp","drawer":"img/62a803bc2b0177f1.webp","opal":"img/d99141e9e97fd041.webp"};
+window.SIGNS.thy="img/42ab022370bab291.webp";window.AX_ART={"plate":"img/ac65c285f1d44b12.webp","cover":"img/66a606e4f15e273d.webp","street":"img/8e40bfc3057bee91.webp","bike":"img/d4e0033840700638.webp","tools":"img/04eea6f9fa36e65b.webp","audio":"img/3fc2b0d39c242bf5.webp","coffee":"img/1e6be5bef911ee94.webp","drawer":"img/62a803bc2b0177f1.webp","opal":"img/d99141e9e97fd041.webp"};
